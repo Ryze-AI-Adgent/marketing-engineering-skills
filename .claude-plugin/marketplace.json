@@ -6,9 +6,9 @@
   },
   "plugins": [
     {
-      "name": "marketing-skills",
+      "name": "marketing-engineering-skills",
       "source": "./",
-      "description": "49 free Claude marketing skills: Google Ads, Meta Ads, SEO and AI visibility audits, diagnostics and playbooks. Bundles the Ryze MCP so Claude reads your live ad, GA4 and Search Console data."
+      "description": "Marketing engineering skills for Claude: 49 skills built as repeatable procedures (input contract, reconcile step, written thresholds, fixed verdicts) for Google, Meta, TikTok, Microsoft, LinkedIn and Reddit ads, SEO and AI visibility. Bundles the Ryze MCP for live ad, GA4 and Search Console data."
     }
   ]
 }

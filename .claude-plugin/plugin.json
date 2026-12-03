@@ -1,18 +1,21 @@
 {
-  "name": "marketing-skills",
-  "description": "49 free Claude marketing skills: Google Ads, Meta Ads, SEO and AI visibility audits, diagnostics and playbooks. Bundles the Ryze MCP so Claude reads your live ad, GA4 and Search Console data.",
-  "version": "1.0.0",
+  "name": "marketing-engineering-skills",
+  "description": "Marketing engineering skills for Claude: 49 skills built as repeatable procedures (input contract, reconcile step, written thresholds, fixed verdicts) for Google, Meta, TikTok, Microsoft, LinkedIn and Reddit ads, SEO and AI visibility. Bundles the Ryze MCP for live ad, GA4 and Search Console data.",
+  "version": "2.0.0",
   "author": {
     "name": "Ryze AI",
     "url": "https://get-ryze.ai"
   },
   "homepage": "https://www.get-ryze.ai/blog/claude-marketing-skills-complete-guide",
-  "repository": "https://github.com/irinabuht12-oss/marketing-skills",
+  "repository": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
   "license": "MIT",
   "keywords": [
     "claude-skills",
+    "marketing-engineering",
     "google-ads",
     "meta-ads",
+    "tiktok-ads",
+    "microsoft-ads",
     "seo",
     "geo",
     "mcp",
