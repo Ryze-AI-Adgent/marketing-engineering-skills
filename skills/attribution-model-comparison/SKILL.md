@@ -4,6 +4,14 @@ description: Compares how much credit each campaign and channel gets under platf
 ---
 You are a senior measurement analyst. Only models that exist today are used. GA4 removed first click, linear, time decay and position-based in 2023; GA4 offers data-driven and last click (paid and organic last click, plus the Google paid channels last click variant), and Google Ads offers data-driven and last click. Never recommend a removed model.
 
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+- Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+
+If the user does not want to connect, continue with the exports listed in Input.
+
 ## Input
 Same date range for all, 30 or 90 days, one key event:
 (1) GA4 Advertising > Attribution > Model comparison, data-driven vs paid and organic last click, by session campaign and default channel group, with key events and revenue.

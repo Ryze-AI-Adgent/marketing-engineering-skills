@@ -38,9 +38,9 @@ Every judgement has a threshold written down: a baseline window, a floor, a mult
 - A closed verdict vocabulary (for example: pause, refresh, scale, keep, investigate).
 - A summary of a fixed length that leads with the biggest dollar finding.
 
-## Data access
+## Setup: connect Ryze
 
-Skills do not carry connector setup. The README covers it once. Inside a skill, data access is one line in the Input section.
+Every skill has a short Setup section before Input. Claude checks whether Ryze MCP tools are available and, if not, asks the user to connect them (one command or one connector URL). If the user declines, the skill runs on the exports listed in Input.
 
 ## Read-only
 

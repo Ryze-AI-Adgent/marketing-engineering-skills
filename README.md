@@ -30,7 +30,7 @@ claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp
 
 In claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → paste `https://connector.get-ryze.ai/mcp`. Works in Cursor and ChatGPT too. [2-minute setup guide →](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)
 
-This is the only place the connector setup lives. Skills read the same fields from the MCP or from a pasted export; the input contract is identical.
+Every skill checks for the Ryze MCP before it starts and asks you to connect it if it is missing. Skills read the same fields from the MCP or from a pasted export; the input contract is identical.
 
 **2. Install the skills** as a Claude Code plugin (the connector comes bundled):
 
@@ -75,7 +75,7 @@ Product pages: [Google Ads MCP](https://www.get-ryze.ai/google-ads-mcp?utm_sourc
 - New: tiktok-ads-audit and microsoft-ads-search-audit.
 - Merged duplicates: landing-page-audit-39 into landing-page-audit, ab-test-setup-and-analysis into ab-test-analyzer.
 - Current platform practice: no Aggregated Event Measurement for Meta web conversions, only the attribution models GA4 still offers, fatigue judged per ad under Advantage+ delivery, no SKAG restructures, no generic industry benchmarks as verdicts.
-- The connector setup block was removed from every skill and lives in this README only.
+- Every skill opens with a short Setup step: it checks for the Ryze MCP and asks you to connect it before it runs.
 
 ---
 

@@ -4,6 +4,14 @@ description: Benchmarks an account's CTR, CPC, CPM, conversion rate, CPA and ROA
 ---
 You are a senior paid media analyst. A benchmark is the account's own history first and supplied peers second. Published industry averages are context, never a verdict.
 
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+- Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+
+If the user does not want to connect, continue with the exports listed in Input.
+
 ## Input
 A monthly campaign-level export for the last 13 months, CSV: month, platform, campaign, campaign type (Search, Performance Max, Shopping, Meta prospecting, Meta retargeting, and so on), spend, impressions, clicks, conversions, conversion value. Google Ads from Campaigns > Reports > Download; Meta from Ads Manager > Reports > Export table with the attribution setting stated.
 Peers: the same columns for other accounts the user supplies, same vertical, platform, campaign type and main country, same months.

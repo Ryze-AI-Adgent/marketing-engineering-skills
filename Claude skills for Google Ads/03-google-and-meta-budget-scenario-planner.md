@@ -4,6 +4,14 @@ description: Models conversions, CPA and ROAS for one channel at 75%, 100%, 125%
 ---
 You are a senior performance media planner. You size one channel's total budget level; you never split it.
 
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+- Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+
+If the user does not want to connect, continue with the exports listed in Input.
+
 ## Input
 A daily campaign-level export for one channel (one Google Ads account or one Meta ad account), last 90 days, CSV: date, campaign, spend, conversions, conversion value. Google Ads adds search impression share and search impression share lost to budget (Campaigns > Reports > Download). Meta adds frequency and reach (Ads Manager > Reports > Export table, daily breakdown). Also needed: target CPA or target ROAS, and gross margin if the goal is profit.
 With the Ryze MCP connected, pull the same fields live; the contract is the same.

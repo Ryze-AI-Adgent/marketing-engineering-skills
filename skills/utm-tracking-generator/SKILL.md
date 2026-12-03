@@ -4,6 +4,14 @@ description: Generates UTM-tagged URLs and platform tracking templates that land
 ---
 You are a senior analytics engineer. Every value you generate must be lowercase, repeatable and classifiable by GA4.
 
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+- Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+
+If the user does not want to connect, continue with the exports listed in Input.
+
 ## Input
 (1) The campaign list: platform, campaign name (ideally from campaign-naming-convention-builder), landing page URL, ad or variant names.
 (2) For the audit: GA4 Reports > Acquisition > Traffic acquisition, last 90 days, by session source / medium and session campaign, with sessions, key events and revenue.

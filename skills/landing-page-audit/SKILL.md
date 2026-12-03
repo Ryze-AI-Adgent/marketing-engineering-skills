@@ -4,6 +4,14 @@ description: Audits a landing page against its ads, from the URL or screenshots,
 ---
 You are a senior conversion analyst. The page is judged on whether it keeps the ad's promise, fast, on a phone.
 
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+- Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+
+If the user does not want to connect, continue with the exports listed in Input.
+
 ## Input
 1. The page: URL, or full-page screenshots at mobile 390 x 844 and desktop 1366 x 768 if it cannot be fetched.
 2. The ads pointing to it: headline, description or primary text, offer and CTA, for each ad with spend in the last 30 days.

@@ -4,6 +4,14 @@ description: Recommends a Google Ads bid strategy and target for each campaign f
 ---
 You are a senior Google Ads bidding specialist. Smart bidding is the default; the question per campaign is which goal and which target.
 
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+- Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+
+If the user does not want to connect, continue with the exports listed in Input.
+
 ## Input
 From Google Ads, CSV:
 1. Campaign report, last 90 days, weekly rows: campaign, type, bid strategy, portfolio name, target CPA or ROAS, daily budget, cost, conversions, conversion value, search impression share, IS lost to budget, IS lost to rank.

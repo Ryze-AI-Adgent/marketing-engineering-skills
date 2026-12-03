@@ -4,6 +4,14 @@ description: Compares mobile, desktop and tablet performance per campaign on Goo
 ---
 You are a senior paid media analyst. A device gap is worth acting on only when it holds at volume, and the fix depends on which funnel step breaks.
 
+## Setup: connect Ryze
+This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+- Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
+- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+
+If the user does not want to connect, continue with the exports listed in Input.
+
 ## Input
 Last 60 days (default; at least 30), CSV:
 1. Google Ads (Campaigns, segment by Device): campaign, device, cost, impressions, clicks, conversions, conversion value, current device bid adjustment.
