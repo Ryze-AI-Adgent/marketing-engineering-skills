@@ -6,19 +6,19 @@ Skip the setup: use the hosted Ryze MCP (no developer token, no Google Cloud pro
 
 **[Connect Ryze in one click →](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)**
 
-Marketing engineering means treating ad and SEO work like code: a defined input, a check that the data adds up, written thresholds and a fixed output. These 49 Claude skills (for Claude Code, Claude Desktop and claude.ai) cover Google Ads, Meta Ads, TikTok Ads, Microsoft Advertising, LinkedIn Ads, Reddit Ads, SEO and AI visibility. Run the same skill on the same export twice and you get the same verdicts. Built by Ryze AI.
+Marketing engineering means treating ad and SEO work like code: a defined input, a check that the data adds up, written thresholds and a fixed output. These 54 Claude skills (for Claude Code, Claude Desktop and claude.ai) cover Google Ads, Meta Ads, TikTok Ads, Microsoft Advertising, LinkedIn Ads, Reddit Ads, SEO, AI visibility, creators and AI-made ads. Run the same skill on the same export twice and you get the same verdicts. Built by Ryze AI.
 
 ## How every skill is built
 
 Each SKILL.md follows [the skill standard](SKILL-STANDARD.md):
 
-1. **When and when not.** The description says which requests it is for and names the neighbouring skill it is not for, so 49 installed skills do not compete.
+1. **When and when not.** The description says which requests it is for and names the neighbouring skill it is not for, so 54 installed skills do not compete.
 2. **Input contract.** The exact export (menu path, level, date range, columns). A missing column means Claude asks; it never estimates.
 3. **Reconcile first.** Step 1 echoes date range, row count and totals, and stops if two inputs disagree by more than 2%.
 4. **Written thresholds.** Baselines, spend floors, multiples and minimum samples are in the file, not in Claude's head. Change a number and every future run changes with it.
 5. **Fixed output.** Named tables with fixed columns, a closed set of verdicts and a summary of fixed length that leads with the biggest dollar finding.
 
-All analysis skills are read-only: they recommend, they never change an account.
+All analysis skills are read-only: they recommend, they never change an account. Two skills (small-creator-finder, agent-storefront-builder) also carry small scripts, so the part that must not vary is code.
 
 ## Install in 30 seconds
 
@@ -55,7 +55,7 @@ Product pages: [Google Ads MCP](https://www.get-ryze.ai/google-ads-mcp?utm_sourc
 
 ---
 
-## The 49 skills
+## The 54 skills
 
 | Area | Skills |
 |------|--------|
@@ -64,9 +64,20 @@ Product pages: [Google Ads MCP](https://www.get-ryze.ai/google-ads-mcp?utm_sourc
 | Other ad platforms | tiktok-ads-audit, microsoft-ads-search-audit, linkedin-ads-audit, reddit-ads-audit |
 | Diagnostics and reporting | cpa-diagnostics, anomaly-detection, pacing-monitor, day-hour-performance-breakdown, geo-performance-analysis, device-performance-split, weekly-account-summary, client-report-narratives |
 | Budget and measurement | budget-scenario-planner, roas-forecasting, channel-mix-optimizer, ad-spend-allocator, attribution-model-comparison, conversion-path-analysis, performance-benchmarking, utm-tracking-generator, campaign-naming-convention-builder |
-| Creative, tests and pages | ad-copy-variant-generator, ab-test-analyzer, landing-page-audit, competitor-teardown, icp-research-assistant, email-sequence-writer, content-repurposer |
+| Creative, tests and pages | ugc-ad-producer, customer-message-tester, ad-copy-variant-generator, ab-test-analyzer, landing-page-audit, competitor-teardown, icp-research-assistant, email-sequence-writer, content-repurposer |
+| Creators and social | small-creator-finder, linkedin-lead-magnet |
 | SEO | e2e-seo-assistant, programmatic-seo-builder, programmatic-seo-playbook |
-| AI visibility | ai-visibility-audit, citation-source-gap-finder, content-aeo-optimizer, brand-answer-monitoring |
+| AI visibility | ai-visibility-audit, citation-source-gap-finder, content-aeo-optimizer, brand-answer-monitoring, agent-storefront-builder |
+
+## What changed in v2.1
+
+Five new skills, each run on real inputs before release:
+
+- **agent-storefront-builder:** shows what AI shopping agents can read on a store and fixes it. For sites outside Shopify it adds a plain-HTML product copy, served to agents recognised by Web Bot Auth signature (ChatGPT, Meta Muse) or published IP (Claude, ChatGPT, Perplexity), with its own test file.
+- **ugc-ad-producer:** AI-made UGC video ads, with a check on every still before any video is paid for.
+- **linkedin-lead-magnet:** the post, the delivery messages and the lead sheet, with keyword or open link chosen by rule.
+- **small-creator-finder:** ranks creators by typical views per post. The ranking is a script, so the same export gives the same list.
+- **customer-message-tester:** an AI copy of your customer, built from real quotes, that finds objections before you send. It gives no forecast until it has matched your past results.
 
 ## What changed in v2
 
@@ -91,7 +102,7 @@ Product pages: [Google Ads MCP](https://www.get-ryze.ai/google-ads-mcp?utm_sourc
 
 **Can I change a threshold?** Yes, edit the number in the SKILL.md. That is the point: the rule is in the file, versioned in git.
 
-**Are they free?** Yes, all 49, MIT licensed, no signup.
+**Are they free?** Yes, all 54, MIT licensed, no signup.
 
 ---
 

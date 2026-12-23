@@ -16,7 +16,7 @@ description: Finds Google Ads and Meta spend with no return from search term,
 
 - First sentence: what it does and from which data.
 - "Use when …": the phrases a marketer actually types.
-- "Not for …": the nearest neighbouring skill, named, so skills do not compete when all 49 are installed.
+- "Not for …": the nearest neighbouring skill, named, so skills do not compete when all 54 are installed.
 
 ## 2. Input contract
 
