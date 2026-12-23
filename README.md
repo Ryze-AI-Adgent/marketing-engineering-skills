@@ -1,4 +1,4 @@
-# Marketing Engineering Skills: paid ads, SEO, email, content
+# Marketing Engineering Skills: paid ads, SEO, AI visibility, content, creative, landing pages, conversion, email, analytics
 
 [![Claude Skills for Marketers](https://raw.githubusercontent.com/Ryze-AI-Adgent/marketing-engineering-skills/main/ghf-toplight.png)](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)
 
