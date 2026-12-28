@@ -9,8 +9,8 @@ import csv
 import json
 import sys
 from collections import defaultdict
-from math import isfinite
 from datetime import date, datetime
+from math import isfinite
 from statistics import median
 from urllib.parse import unquote
 
