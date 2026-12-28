@@ -9,6 +9,7 @@ import csv
 import json
 import sys
 from collections import defaultdict
+from math import isfinite
 from datetime import date, datetime
 from statistics import median
 from urllib.parse import unquote
@@ -19,7 +20,13 @@ REQUIRED = ["creator", "followers", "url", "date", "views"]
 
 def number(value):
     text = str(value if value is not None else "").replace(",", "").strip()
-    return float(text) if text else None
+    if not text:
+        return None
+    try:
+        parsed = float(text)
+    except ValueError:
+        return None
+    return parsed if isfinite(parsed) else None
 
 
 def load(path):
@@ -33,9 +40,10 @@ def load(path):
 
 def format_of(row):
     if row.get("format"):
-        return row["format"].strip().lower()
-    if "youtube.com/" in row["url"]:
-        return "short" if "/shorts/" in row["url"] else "long"
+        return str(row["format"]).strip().lower()
+    url = str(row.get("url") or "")
+    if "youtube.com/" in url:
+        return "short" if "/shorts/" in url else "long"
     return "all"
 
 
@@ -50,8 +58,13 @@ def rank(rows, as_of, args):
         if views is None or not followers or not r["date"]:
             dropped["no views, followers or date"] += 1
             continue
-        age = (as_of - datetime.fromisoformat(str(r["date"])[:10]).date()).days
-        posts[(unquote(r["creator"]), format_of(r))].append({"age": age, "views": views, "followers": followers, "comments": number(r.get("comments"))})
+        try:
+            posted = datetime.fromisoformat(str(r["date"])[:10]).date()
+        except ValueError:
+            dropped["unreadable date"] += 1
+            continue
+        age = (as_of - posted).days
+        posts[(unquote(str(r["creator"])), format_of(r))].append({"age": age, "views": views, "followers": followers, "comments": number(r.get("comments"))})
 
     out = []
     for (creator, fmt), all_posts in posts.items():
