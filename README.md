@@ -2,7 +2,7 @@
 
 [![Claude Skills for Marketers](https://raw.githubusercontent.com/Ryze-AI-Adgent/marketing-engineering-skills/main/ghf-toplight.png)](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)
 
-Skip the setup: use the hosted Ryze MCP (no developer token, no Google Cloud project, approval-gated writes).
+Skip the setup: use the hosted Ryze MCP (no developer token, no Google Cloud project).
 
 **[Connect Ryze in one click →](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)**
 
